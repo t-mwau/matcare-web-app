@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Expectant mother profile, pregnancy milestone, emergency contact, and display preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "gestationalWeeks": { "type": "integer" },
+        "bloodType": { "type": "string", "maxLength": 16 },
+        "emergencyContactName": { "type": "string", "maxLength": 120 },
+        "emergencyContactPhone": { "type": "string", "maxLength": 40 },
+        "primaryDoctorName": { "type": "string", "maxLength": 120 },
+        "themeMode": { "type": "string", "enum": ["light", "dark"] },
+        "brightness": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "themeMode", "brightness", "createdAt", "updatedAt"]
+    },
+    "KickSession": {
+      "title": "KickSession",
+      "description": "Fetal kick counting session record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kickCount": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "recordedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kickCount", "durationSeconds", "recordedAt", "createdAt"]
+    },
+    "VitalLog": {
+      "title": "VitalLog",
+      "description": "Maternal blood pressure, weight, wristband nutrient/glucose, and calorie logs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["bp", "weight", "wristband", "calories"] },
+        "systolic": { "type": "integer" },
+        "diastolic": { "type": "integer" },
+        "pulse": { "type": "integer" },
+        "weightKg": { "type": "number" },
+        "glucoseMgDl": { "type": "number" },
+        "spo2Pct": { "type": "number" },
+        "ironStatus": { "type": "string", "maxLength": 40 },
+        "calciumMg": { "type": "number" },
+        "folateMcg": { "type": "number" },
+        "caloriesKcal": { "type": "integer" },
+        "mealLabel": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "recordedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "recordedAt", "createdAt"]
+    },
+    "SymptomLog": {
+      "title": "SymptomLog",
+      "description": "Recorded pregnancy symptoms, symptom scanner triage, and daily mood check-ins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["symptom", "checkin"] },
+        "mood": { "type": "string", "maxLength": 64 },
+        "symptoms": { "type": "array" },
+        "severity": { "type": "string", "enum": ["Mild", "Moderate", "Severe"] },
+        "triageLevel": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "recordedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "recordedAt", "createdAt"]
+    },
+    "ChecklistItem": {
+      "title": "ChecklistItem",
+      "description": "Birth preparedness checklist entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["Mother", "Baby", "Documents", "Partner"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "completed", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled prenatal appointment, ultrasound, or calendar milestone.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Prenatal Visit", "Ultrasound", "Lab Test", "Class", "Reminder"] },
+        "dateISO": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "timeLabel": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 200 },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "dateISO", "completed", "createdAt", "updatedAt"]
+    },
+    "DoctorContact": {
+      "title": "DoctorContact",
+      "description": "Saved healthcare provider contact and visit tracking record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "specialty": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "facility": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 254 },
+        "emergencyPhone": { "type": "string", "maxLength": 40 },
+        "visitCount": { "type": "integer" },
+        "lastVisitDate": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "specialty", "phone", "visitCount", "createdAt", "updatedAt"]
+    },
+    "HealthDocument": {
+      "title": "HealthDocument",
+      "description": "Metadata for doctor visit PDF documents and prenatal test files.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["visit_pdf", "prenatal_test"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileSizeBytes": { "type": "integer" },
+        "visitDate": { "type": "string", "maxLength": 32 },
+        "clinicName": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Normal", "Follow-up", "Pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "docType", "title", "fileName", "fileSizeBytes", "status", "createdAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Single saved MatCare AI conversation message scoped per user account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "urgency": { "type": "string", "enum": ["routine", "urgent", "emergency"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "urgency", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only expectant mother profile and app settings."
+    },
+    "/users/{userId}/kickSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/KickSession" },
+      "description": "Owner-only fetal kick counting sessions."
+    },
+    "/users/{userId}/vitalLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VitalLog" },
+      "description": "Owner-only blood pressure, weight, wristband, and calorie logs."
+    },
+    "/users/{userId}/symptomLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SymptomLog" },
+      "description": "Owner-only symptom scanner logs and daily wellness check-ins."
+    },
+    "/users/{userId}/checklistItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ChecklistItem" },
+      "description": "Owner-only birth preparedness checklist items."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Owner-only Journey calendar and prenatal appointments."
+    },
+    "/users/{userId}/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/DoctorContact" },
+      "description": "Owner-only saved care team doctor contacts and visit counters."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/HealthDocument" },
+      "description": "Owner-only doctor visit PDF and prenatal test file records."
+    },
+    "/users/{userId}/aiMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Owner-only single saved MatCare AI conversation thread."
+    }
+  }
+}

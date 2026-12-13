@@ -1,0 +1,6 @@
+{
+  "name": "Matcare",
+  "description": "One platform, a more supported pregnancy journey — maternal health tracking, Google Maps enabled care finder, appointment scheduling, health records, and MatCare AI.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
